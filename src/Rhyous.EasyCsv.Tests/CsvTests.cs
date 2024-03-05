@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Rhyous.EasyCsv.Tests
@@ -10,7 +11,7 @@ namespace Rhyous.EasyCsv.Tests
         public void Csv_1column1row_Test()
         {
             // Arrange
-            var csv = new Csv(@"Data\1column1row.csv");
+            var csv = new Csv(Path.Combine("Data","1column1row.csv"));
 
             // Act
 

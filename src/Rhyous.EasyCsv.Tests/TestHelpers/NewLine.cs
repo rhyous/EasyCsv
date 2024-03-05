@@ -13,7 +13,7 @@ namespace Rhyous.EasyCsv.Tests
     /// </summary>
     public class NewLine
     {
-        public static string NewLineFile = @"Data\NewLine.txt";
+        public static string NewLineFile = Path.Combine("Data", "NewLine.txt");
 
         public static string Get()
         {

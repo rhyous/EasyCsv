@@ -1,7 +1,6 @@
 ﻿using Rhyous.EasyCsv.Extensions;
 using Rhyous.StringLibrary;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -9,7 +8,7 @@ using System.Reflection;
 
 namespace Rhyous.EasyCsv
 {
-    public class CsvSerializer
+    public class CsvSerializer : ICsvSerializer
     {
         public string Serialize(object o, string delimn = ",")
         {
@@ -46,7 +45,7 @@ namespace Rhyous.EasyCsv
             if (typeOfT.IsGenericType && typeof(IEnumerable<object>).IsAssignableFrom(typeOfT))
             {
                 var itemType = typeOfT.GetGenericArguments().First();
-                var mi = GetType().GetMethod("DeserializeList", BindingFlags.NonPublic|BindingFlags.Instance);
+                var mi = GetType().GetMethod(nameof(DeserializeList), BindingFlags.NonPublic | BindingFlags.Instance);
                 var method = mi.MakeGenericMethod(itemType);
                 var result = method.Invoke(this, new[] { csv });
                 return (T)result;
@@ -55,7 +54,7 @@ namespace Rhyous.EasyCsv
             return DeserializeSingleObject<T>(csv);
         }
 
-        private T DeserializeSingleObject<T>(Csv csv) 
+        private T DeserializeSingleObject<T>(ICsv csv)
             where T : new()
         {
             var list = new List<T>();
@@ -74,7 +73,11 @@ namespace Rhyous.EasyCsv
             return (T)list.First();
         }
 
-        private List<T> DeserializeList<T>(Csv csv)
+        /// <summary>Used to make a generic method.</summary>
+        /// <typeparam name="T">The item type of the list elements.</typeparam>
+        /// <param name="csv">The <see cref="ICsv"/> instance of the csv.</param>
+        /// <returns>A list instance of the deserialized items.</returns>
+        private List<T> DeserializeList<T>(ICsv csv)
             where T : new()
         {
             var list = new List<T>();
@@ -92,12 +95,5 @@ namespace Rhyous.EasyCsv
             // T is not a list
             return list;
         }
-
-        public static object ConvertList(List<object> value, Type type)
-        {
-            var containedType = type.GenericTypeArguments.First();
-            return value.Select(item => Convert.ChangeType(item, containedType)).ToList();
-        }
-
     }
 }

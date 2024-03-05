@@ -3,6 +3,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Collections.Generic;
 using Rhyous.EasyCsv.Tests.Extensions;
 using Rhyous.StringLibrary;
+using System.IO;
 
 namespace Rhyous.EasyCsv.Tests
 {
@@ -23,7 +24,7 @@ namespace Rhyous.EasyCsv.Tests
                             new List<string> { "J", "K", "L" }
                         };
             // Act
-            var csv = new Csv(@"Data\Naive.csv");
+            var csv = new Csv(Path.Combine("Data","Naive.csv"));
 
             // Assert
             CollectionAssert.AreEqual(headers, csv.Headers);
@@ -48,7 +49,7 @@ namespace Rhyous.EasyCsv.Tests
                             new List<string> { "J", "K", "L" }
                         };
             // Act
-            var csv = new Csv(@"Data\NaiveNoHeader.csv", false);
+            var csv = new Csv(Path.Combine("Data","NaiveNoHeader.csv"), false);
 
             // Assert
             Assert.AreEqual(csv.Rows[0].Count, csv.Columns);
@@ -73,7 +74,7 @@ namespace Rhyous.EasyCsv.Tests
                             new List<string> { "J", "K", "L" }
                         };
             // Act
-            var csv = new Csv(@"Data\TabNaive.csv", true, '\t');
+            var csv = new Csv(Path.Combine("Data","TabNaive.csv"), true, '\t');
 
             // Assert
             CollectionAssert.AreEqual(headers, csv.Headers);
@@ -97,7 +98,7 @@ namespace Rhyous.EasyCsv.Tests
                             new List<string> { "J", "K", "L" }
                         };
             // Act
-            var csv = new Csv(@"Data\TabNaiveNoHeader.csv", false, '\t');
+            var csv = new Csv(Path.Combine("Data","TabNaiveNoHeader.csv"), false, '\t');
 
             // Assert
             var i = 0;
@@ -128,7 +129,7 @@ namespace Rhyous.EasyCsv.Tests
                                 }
                         };
             // Act
-            var csv = new Csv(@"Data\Complex.csv");
+            var csv = new Csv(Path.Combine("Data","Complex.csv"));
 
             // Assert
             CollectionAssert.AreEqual(headers, csv.Headers);
@@ -160,7 +161,7 @@ namespace Rhyous.EasyCsv.Tests
                                 }
                         };
             // Act
-            var csv = new Csv(@"Data\ComplexNoHeader.csv", false);
+            var csv = new Csv(Path.Combine("Data","ComplexNoHeader.csv"), false);
 
             // Assert
             Assert.AreEqual(0, csv.Headers.Count);
@@ -231,7 +232,7 @@ namespace Rhyous.EasyCsv.Tests
                                 }
                         };
             // Act
-            var csv = new Csv(@"Data\ComplexWhiteSpaceFinalLines.csv");
+            var csv = new Csv(Path.Combine("Data","ComplexWhiteSpaceFinalLines.csv"));
 
             // Assert
             CollectionAssert.AreEqual(headers, csv.Headers);
@@ -250,7 +251,7 @@ namespace Rhyous.EasyCsv.Tests
             var headers = new List<string> { "H1", "H2", "H3" };
 
             // Act
-            var csv = new Csv(@"Data\HeaderOnly.csv");
+            var csv = new Csv(Path.Combine("Data","HeaderOnly.csv"));
 
             // Assert
             CollectionAssert.AreEqual(headers, csv.Headers);
@@ -306,7 +307,7 @@ namespace Rhyous.EasyCsv.Tests
                             new List<string> { "J", "K", "L" }
                         };
             // Act
-            var csv = new Csv(@"Data\Naive.csv");
+            var csv = new Csv(Path.Combine("Data","Naive.csv"));
 
             // Assert
             CollectionAssert.AreEqual(headers, csv.Headers);
@@ -344,7 +345,7 @@ namespace Rhyous.EasyCsv.Tests
                                 }
                         };
             // Act
-            var csv = new Csv(@"Data\ComplexForceSpaceInHeader.csv");
+            var csv = new Csv(Path.Combine("Data","ComplexForceSpaceInHeader.csv"));
 
             // Assert
             CollectionAssert.AreEqual(headers, csv.Headers);
@@ -373,7 +374,7 @@ namespace Rhyous.EasyCsv.Tests
                             }
                         };
             // Act
-            var csv = new Csv(@"Data\SO5865747.csv", new CsvParserUnescapedQuotes(), false);
+            var csv = new Csv(Path.Combine("Data","SO5865747.csv"), new CsvParserUnescapedQuotes(), false);
 
             // Assert
             CollectionAssert.AreEqual(headers, csv.Headers);

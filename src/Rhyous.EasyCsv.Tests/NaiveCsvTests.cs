@@ -1,6 +1,7 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Collections.Generic;
+using System.IO;
 
 namespace Rhyous.EasyCsv.Tests
 {
@@ -21,7 +22,7 @@ namespace Rhyous.EasyCsv.Tests
                             new List<string> { "J", "K", "L" }
                         };
             // Act
-            var csv = new NaiveCsv(@"Data\Naive.csv");
+            var csv = new NaiveCsv(Path.Combine("Data","Naive.csv"));
 
             // Assert
             CollectionAssert.AreEqual(headers, csv.Headers);
@@ -47,7 +48,7 @@ namespace Rhyous.EasyCsv.Tests
                             new List<string> { "J", "K", "L" }
                         };
             // Act
-            var csv = new NaiveCsv(@"Data\NaiveNoHeader.csv", false);
+            var csv = new NaiveCsv(Path.Combine("Data","NaiveNoHeader.csv"), false);
 
             // Assert
             Assert.AreEqual(csv.Rows[0].Count, csv.Columns);
@@ -72,7 +73,7 @@ namespace Rhyous.EasyCsv.Tests
                             new List<string> { "J", "K", "L" }
                         };
             // Act
-            var csv = new NaiveCsv(@"Data\TabNaive.csv", true, '\t');
+            var csv = new NaiveCsv(Path.Combine("Data","TabNaive.csv"), true, '\t');
 
             // Assert
             CollectionAssert.AreEqual(headers, csv.Headers);
@@ -96,7 +97,7 @@ namespace Rhyous.EasyCsv.Tests
                             new List<string> { "J", "K", "L" }
                         };
             // Act
-            var csv = new NaiveCsv(@"Data\TabNaiveNoHeader.csv", false, '\t');
+            var csv = new NaiveCsv(Path.Combine("Data","TabNaiveNoHeader.csv"), false, '\t');
 
             // Assert
             CollectionAssert.AreEqual(lines, csv.Lines);
@@ -121,7 +122,7 @@ namespace Rhyous.EasyCsv.Tests
                             new List<string> { "J", "K", "L" }
                         };
             // Act
-            var csv = new Csv(@"Data\Naive.csv");
+            var csv = new Csv(Path.Combine("Data","Naive.csv"));
 
             // Assert
             CollectionAssert.AreEqual(headers, csv.Headers);

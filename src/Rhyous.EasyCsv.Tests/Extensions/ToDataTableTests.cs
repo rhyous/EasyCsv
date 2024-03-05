@@ -1,4 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.IO;
 
 namespace Rhyous.EasyCsv.Tests
 {
@@ -9,7 +10,7 @@ namespace Rhyous.EasyCsv.Tests
         public void DataTableNoHeaderTest()
         {
             // Arrange
-            var csv = new Csv(@"Data\ComplexNoHeader.csv", false);
+            var csv = new Csv(Path.Combine("Data","ComplexNoHeader.csv"), false);
 
             // Act
             var table = csv.ToDataTable();

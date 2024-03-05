@@ -80,7 +80,7 @@ namespace Rhyous.EasyCsv.Tests.Extensions
                 NullableInt = 27,
                 Guid = Guid.Parse("13f2ab47-9141-4ff0-8c27-c8c98c8429d3")
             };
-            var expected = "10,Awesome Name,1/1/2019 12:00:00 AM,27,13f2ab47-9141-4ff0-8c27-c8c98c8429d3";
+            var expected = $"10,Awesome Name,{a.Date},27,13f2ab47-9141-4ff0-8c27-c8c98c8429d3";
             var headers = typeof(B).GetHeaders();
 
             // Act
@@ -100,7 +100,7 @@ namespace Rhyous.EasyCsv.Tests.Extensions
                 Name = "Awesome Name",
                 Date = new DateTime(2019, 1, 1)
             };
-            var expected = "10,Awesome Name,1/1/2019 12:00:00 AM,,00000000-0000-0000-0000-000000000000";
+            var expected = $"10,Awesome Name,{a.Date},,00000000-0000-0000-0000-000000000000";
             var headers = typeof(B).GetHeaders();
 
             // Act

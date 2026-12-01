@@ -9,6 +9,7 @@ on:
     branches: [ "master", "vNext" ]
     paths-ignore:
       - '**.yml'
+      - '!.github/workflows/main.yml'
       - '**.md'
       - '**/docs/**'
       - '**/.editorconfig'
@@ -28,6 +29,9 @@ jobs:
   build:
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Required for NuGet Trusted Publishing (OIDC)
     defaults:
       run: 
         working-directory: src
@@ -103,7 +107,14 @@ jobs:
           recreate: true
           path: code-coverage-results.md
 
-      # Publish NuGet
+      # Publish NuGet using Trusted Publishing (OIDC)
+      - name: NuGet login via Trusted Publishing
+        id: login
+        if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/master' }}
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
       - name: Publish the NuGet package
         if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/master' }}
-        run: dotnet nuget push "**/*.nupkg" --source "https://api.nuget.org/v3/index.json" --api-key ${{ secrets.NUGET_API_KEY }} --skip-duplicate
+        run: dotnet nuget push "**/*.nupkg" --source "https://api.nuget.org/v3/index.json" --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --skip-duplicate

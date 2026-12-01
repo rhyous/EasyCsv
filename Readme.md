@@ -1,6 +1,9 @@
 # EasyCsv
 A quick and easy tool to use and process Csv files.
 
+## Publishing
+NuGet packages are automatically published to nuget.org on every push to `master` using [Trusted Publishing (OIDC)](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing). No API key is stored in GitHub secrets. The workflow requires a `NUGET_USER` secret containing the nuget.org profile name.
+
 ## Parsing Csv files.
 EasyCsv has two class for creating a CSV and both implement the ICsv interface.
 

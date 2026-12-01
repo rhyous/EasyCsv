@@ -5,29 +5,33 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text;
 
 namespace Rhyous.EasyCsv
 {
     public class CsvSerializer : ICsvSerializer
     {
+        public CsvFormat Format { get; set; }
+
         public string Serialize(object o, string delimn = ",")
         {
             IEnumerable<string> headers;
             if (o.GetType().IsGenericType && o is IEnumerable<object> enumerable)
             {
-                string csv = string.Empty;
                 var first = enumerable.FirstOrDefault();
                 if (first == null)
-                    return csv;
+                    return string.Empty;
                 headers = first.GetType().GetProperties().Select(p => p.Name);
+                var csv = new StringBuilder();
                 foreach (var item in enumerable)
                 {
-                    csv += item.ToCsvRow(headers) + Environment.NewLine;
+                    csv.Append(item.ToCsvRow(headers, delimn, Format));
+                    csv.Append(Environment.NewLine);
                 }
-                return csv;
+                return csv.ToString();
             }
             headers = o.GetType().GetProperties().Select(p => p.Name);
-            return o.ToCsvRow(headers);
+            return o.ToCsvRow(headers, delimn, Format);
         }
 
         public T Deserialize<T>(string csvString)

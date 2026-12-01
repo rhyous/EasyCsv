@@ -41,5 +41,25 @@ namespace Rhyous.EasyCsv.Tests
             // Assert
             Assert.AreEqual(expected, actual);
         }
+
+        [TestMethod]
+        public void CsvSerializer_Serialize_BooleanCasing_Test()
+        {
+            var row = new BoolRow { OptedIn = true, Declined = false };
+            var csvSerializer = new CsvSerializer
+            {
+                Format = new CsvFormat { BooleanCasing = BooleanCasing.Pascal }
+            };
+
+            var actual = csvSerializer.Serialize(row);
+
+            Assert.AreEqual("True,False", actual);
+        }
+    }
+
+    public class BoolRow
+    {
+        public bool OptedIn { get; set; }
+        public bool Declined { get; set; }
     }
 }

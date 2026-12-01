@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Rhyous.EasyCsv;
 using Rhyous.EasyCsv.Extensions;
 using Rhyous.EasyCsv.Tests.Model;
 
@@ -75,6 +76,17 @@ namespace Rhyous.EasyCsv.Tests.Extensions
 
             // Assert
             Assert.AreEqual(expected, actual);
+        }
+
+        [TestMethod]
+        public void EnumerableExtensions_BooleanCasing_Tests()
+        {
+            var items = new[] { new Flag { OptedIn = true, Declined = false } };
+            var format = new CsvFormat { BooleanCasing = BooleanCasing.Pascal };
+
+            var actual = items.ToCsv(format: format);
+
+            Assert.AreEqual("OptedIn,Declined\r\nTrue,False", actual);
         }
     }
 }
